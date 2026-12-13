@@ -224,7 +224,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Source for ${project.title} (opens in a new tab)`}
+            aria-label={`${project.comingSoon ? "GitHub" : "Source"} for ${project.title} (opens in a new tab)`}
             className={project.comingSoon ? buttonClass : linkClass}
           >
             <Github size={14} aria-hidden="true" />
