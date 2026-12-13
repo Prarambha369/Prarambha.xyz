@@ -6,7 +6,7 @@ import { StatBar } from "@/components/StatBar";
 import { ProjectCard } from "@/components/ProjectCard";
 import { TimelineEntry } from "@/components/TimelineEntry";
 import { Button } from "@/components/Button";
-import { featuredProjects } from "@/data/projects";
+import { featuredProjects, minecraftMods } from "@/data/projects";
 import { experience } from "@/data/experience";
 import { featuredEvents } from "@/data/events";
 import { EventCard } from "@/components/EventCard";
@@ -31,6 +31,23 @@ export default function Home() {
           <Button variant="secondary" href="/work">
             View All Projects →
           </Button>
+        </div>
+      </section>
+
+      {/* Minecraft mods */}
+      <section id="minecraft-mods" className="py-24 px-6 border-t border-border">
+        <div className="max-w-6xl mx-auto w-full">
+          <p className="font-mono text-[10px] tracking-widest uppercase text-text-muted mb-4">
+            {"// MINECRAFT MODS"}
+          </p>
+          <h2 className="font-display font-bold text-3xl md:text-4xl mb-12 max-w-2xl leading-tight">
+            Fabric mods for Minecraft, free to download.
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {minecraftMods.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
         </div>
       </section>
 
