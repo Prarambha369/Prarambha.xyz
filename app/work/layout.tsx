@@ -14,7 +14,7 @@ const projectsSchema = {
   "@type": "ItemList",
   name: "Projects by Prarambha Bashyal",
   url: `${SITE_URL}/work`,
-  itemListElement: projects.map((p, i) => ({
+  itemListElement: projects.filter((p) => !p.comingSoon).map((p, i) => ({
     "@type": "ListItem",
     position: i + 1,
     item: {

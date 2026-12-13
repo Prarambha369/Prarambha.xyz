@@ -190,7 +190,12 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
       )}
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-6 border-t border-border mt-auto">
-        {project.download && (
+        {project.download && project.comingSoon && (
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border-2 text-text-2 text-xs font-mono">
+            {project.comingSoon}
+          </span>
+        )}
+        {project.download && !project.comingSoon && (
           <a
             href={project.download.url}
             target="_blank"
@@ -220,10 +225,10 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Source for ${project.title} (opens in a new tab)`}
-            className={linkClass}
+            className={project.comingSoon ? buttonClass : linkClass}
           >
             <Github size={14} aria-hidden="true" />
-            Source ↗
+            {project.comingSoon ? "GitHub ↗" : "Source ↗"}
           </a>
         )}
         {project.githubUrl && !project.download && !project.variants && (
@@ -236,7 +241,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
             Source .zip
           </a>
         )}
-        {project.liveUrl && (
+        {project.liveUrl && project.liveUrl !== project.download?.url && (
           <a
             href={project.liveUrl}
             target="_blank"

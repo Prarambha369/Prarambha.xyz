@@ -39,6 +39,8 @@ export interface Project {
   reference?: { label: string; url: string };
   /** A real build to install (release page, store listing). Shown as the primary button. */
   download?: ProjectLink;
+  /** Shown as a plain label instead of the download button while the listing isn't public yet. Delete it to go live. */
+  comingSoon?: string;
   /** Where the install / run-locally steps live, usually a README section. */
   setupUrl?: string;
   /** Repo default branch, used for the "Source .zip" link. Defaults to "main". */
@@ -144,11 +146,48 @@ export const projects: Project[] = [
     liveUrl: "https://modrinth.com/mod/chikem-mod",
     githubUrl: "https://github.com/Prarambha369/chikemMod",
     status: "live",
-    download: { label: "Download .jar", url: "https://github.com/Prarambha369/chikemMod/releases/latest" },
+    download: { label: "Download on Modrinth", url: "https://modrinth.com/mod/chikem-mod" },
     setupUrl: "https://github.com/Prarambha369/chikemMod#for-players",
     requirements: "Minecraft 26.3 · Fabric Loader 0.20.1+ · Fabric API · Java 25",
-    featured: true,
-    highlight: "360+ downloads on Modrinth",
+    highlight: "388+ downloads on Modrinth",
+  },
+  {
+    id: "realistic-body",
+    logo: "/projects/realistic-body-logo.webp",
+    banner: "/projects/realistic-body-banner.webp",
+    title: "Realistic Body",
+    category: "Games",
+    tags: ["Minecraft", "Fabric", "Java"],
+    description:
+      "Your body changes with what you eat and how you get hurt. A Fabric survival mod for Minecraft with fat and muscle stats, per-limb injuries, craftable bandages and splints, and a body HUD.",
+    stack: ["Java", "Fabric API"],
+    year: 2026,
+    liveUrl: "https://modrinth.com/mod/realistic-body",
+    githubUrl: "https://github.com/Prarambha369/realistic-body",
+    status: "oss",
+    download: { label: "Download on Modrinth", url: "https://modrinth.com/mod/realistic-body" },
+    comingSoon: "Coming soon to Modrinth",
+    setupUrl: "https://github.com/Prarambha369/realistic-body#install",
+    requirements: "Minecraft 26.4 · Fabric Loader 0.20.1+ · Fabric API · Java 25",
+  },
+  {
+    id: "fuse-items",
+    logo: "/projects/fuse-items-logo.webp",
+    banner: "/projects/fuse-items-banner.webp",
+    title: "Fuse Items",
+    category: "Games",
+    tags: ["Minecraft", "Fabric", "Java"],
+    description:
+      "Fuse any two items into one that keeps both abilities. A Fabric mod for Minecraft: build a Fusion Table, merge a pickaxe with an axe or a sword with a shovel, and split them back whenever you like.",
+    stack: ["Java", "Fabric API"],
+    year: 2026,
+    liveUrl: "https://modrinth.com/mod/fuse-items",
+    githubUrl: "https://github.com/Prarambha369/fuse-items",
+    status: "oss",
+    download: { label: "Download on Modrinth", url: "https://modrinth.com/mod/fuse-items" },
+    comingSoon: "Coming soon to Modrinth",
+    setupUrl: "https://github.com/Prarambha369/fuse-items#install",
+    requirements: "Minecraft 26.4 · Fabric Loader 0.20.1+ · Fabric API · Java 25",
   },
 
   // ── Community & events ──────────────────────────────────────────────────
@@ -443,6 +482,8 @@ export const projects: Project[] = [
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
+
+export const minecraftMods = projects.filter((p) => p.tags.includes("Minecraft"));
 
 export const projectCategories: ProjectCategory[] = Array.from(
   new Set(projects.map((p) => p.category)),

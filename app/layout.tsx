@@ -47,7 +47,8 @@ export const metadata: Metadata = {
     'Prarambha Bashyal', 'Butwal Hacks', 'GNOME Nepal',
     'Nepal developer', 'open source Nepal', 'student developer Nepal',
     'NextEra Development', 'MisterBashyal', 'HackDay Butwal', 'Daydream Butwal',
-    'Hack4Safety 2083', 'Hisab Sathi', 'MisterTube', 'hackathon Nepal'
+    'Hack4Safety 2083', 'Hisab Sathi', 'MisterTube', 'hackathon Nepal',
+    'Minecraft mods', 'Fabric mods', 'Chikem Mod', 'Realistic Body mod', 'Fuse Items mod'
   ],
   robots: { index: true, follow: true, 'max-image-preview': 'large' },
 };

@@ -27,7 +27,7 @@ export function GET() {
     "## Projects",
     ...projects.map(
       (p) =>
-        `- [${p.title}](${p.liveUrl ?? p.githubUrl ?? `${SITE_URL}/work`}) (${p.category}, ${p.year}): ${p.description}`,
+        `- [${p.title}](${(!p.comingSoon && p.liveUrl) || p.githubUrl || `${SITE_URL}/work`}) (${p.category}, ${p.year}): ${p.description}`,
     ),
     "",
     "## Events",
