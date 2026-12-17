@@ -58,7 +58,7 @@ export default function Work() {
       eyebrow="// COLLABORATE"
       title="Want to build, fork or ship one of these together?"
       body="Every project is open source. Open an issue or PR, or reach out about internships and collaborations."
-      primary={{ label: "Get in touch", href: "/contact" }}
+      primary={{ label: "Get in touch", href: "/visual-portfolio/contact" }}
       secondary={{ label: "GitHub profile ↗", href: "https://github.com/Prarambha369", external: true }}
     />
     </>

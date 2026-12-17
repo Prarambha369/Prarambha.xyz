@@ -42,6 +42,19 @@ const nextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // Old top-level portfolio addresses permanently redirect to their new home
+  // under /visual-portfolio. The bare five cover the current pages; the
+  // subtree rules cover any future detail pages. /events has no subtree rule
+  // because public/events/* holds the event photos, which must be served as-is.
+  async redirects() {
+    return [
+      { source: "/work/:path*", destination: "/visual-portfolio/work/:path*", permanent: true },
+      { source: "/oss/:path*", destination: "/visual-portfolio/oss/:path*", permanent: true },
+      { source: "/about/:path*", destination: "/visual-portfolio/about/:path*", permanent: true },
+      { source: "/events", destination: "/visual-portfolio/events", permanent: true },
+      { source: "/contact/:path*", destination: "/visual-portfolio/contact/:path*", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

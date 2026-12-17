@@ -6,14 +6,14 @@ import { SITE_URL, personId } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Work",
   description: "Selected projects: ecosystems, open-source tools, and systems built by Prarambha Bashyal.",
-  alternates: { canonical: "/work" },
+  alternates: { canonical: "/visual-portfolio/work" },
 };
 
 const projectsSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "Projects by Prarambha Bashyal",
-  url: `${SITE_URL}/work`,
+  url: `${SITE_URL}/visual-portfolio/work`,
   itemListElement: projects.filter((p) => !p.comingSoon).map((p, i) => ({
     "@type": "ListItem",
     position: i + 1,

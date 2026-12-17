@@ -52,7 +52,7 @@ export const Hero = () => {
           </motion.p>
 
           <motion.div variants={item} className="flex flex-wrap gap-4">
-            <Button href="/work">
+            <Button href="/visual-portfolio/work">
               View Work →
             </Button>
             <Button variant="ghost" href="https://github.com/Prarambha369" external>
