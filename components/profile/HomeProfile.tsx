@@ -41,7 +41,7 @@ export function HomeProfile() {
   const [gatePhase, setGatePhase] = useState<"open" | "leaving" | "closed">("open");
   const [mediaActive, setMediaActive] = useState(false);
   const [videoError, setVideoError] = useState(false);
-  const [videoPlaying, setVideoPlaying] = useState(true);
+  const [videoPlaying, setVideoPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
 
@@ -50,6 +50,13 @@ export function HomeProfile() {
 
   const showMotionVideo = mediaActive && !prefersReducedMotion && !videoError;
   const audioConfigured = Boolean(site.media.audioSrc && site.media.audioOptional);
+
+  // Keep the indicator matched to the real element state whenever the video
+  // mounts: autoplay may be declined without any play/pause event firing.
+  useEffect(() => {
+    const v = videoRef.current;
+    setVideoPlaying(Boolean(v && !v.paused));
+  }, [showMotionVideo]);
 
   const closeGate = useCallback(() => setGatePhase("closed"), []);
 

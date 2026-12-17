@@ -68,7 +68,7 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 
 export default function CvPortfolioPage() {
   return (
-    <div className="cv-page">
+    <main className="cv-page">
       <article className="cv">
         <header className="cv-header">
           <nav className="cv-backlinks" aria-label="Site links">
@@ -312,6 +312,6 @@ export default function CvPortfolioPage() {
           </table>
         </section>
       </article>
-    </div>
+    </main>
   );
 }
