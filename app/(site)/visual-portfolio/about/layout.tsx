@@ -5,7 +5,7 @@ import { faq } from "@/data/faq";
 export const metadata: Metadata = {
   title: "About",
   description: "The story behind Butwal Hacks, GNOME Nepal, and building tech infrastructure from Butwal, Nepal.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: "/visual-portfolio/about" },
 };
 
 const faqSchema = {

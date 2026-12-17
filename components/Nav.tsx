@@ -7,11 +7,11 @@ import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
-  { name: "Work", href: "/work" },
-  { name: "Events", href: "/events" },
-  { name: "About", href: "/about" },
-  { name: "OSS", href: "/oss" },
-  { name: "Contact", href: "/contact" },
+  { name: "Work", href: "/visual-portfolio/work" },
+  { name: "Events", href: "/visual-portfolio/events" },
+  { name: "About", href: "/visual-portfolio/about" },
+  { name: "OSS", href: "/visual-portfolio/oss" },
+  { name: "Contact", href: "/visual-portfolio/contact" },
 ];
 
 export const Nav = () => {
@@ -73,7 +73,7 @@ export const Nav = () => {
           }`}
         />
         <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-          <Link href="/" className="font-display font-bold text-xl tracking-tight rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
+          <Link href="/visual-portfolio" className="font-display font-bold text-xl tracking-tight rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
             Prarambha<span className="text-primary">.</span>xyz
           </Link>
 

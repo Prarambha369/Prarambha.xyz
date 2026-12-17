@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Events",
   description:
     "Hackathons, game jams and community events organized or supported by Prarambha Bashyal in Butwal and Kathmandu: HackDay Butwal, Daydream Butwal, Hack4Safety 2083 and more.",
-  alternates: { canonical: "/events" },
+  alternates: { canonical: "/visual-portfolio/events" },
 };
 
 const orgNode = (o: EventOrg) => ({
