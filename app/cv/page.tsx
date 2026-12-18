@@ -57,6 +57,51 @@ const links: { label: string; href: string; text: string }[] = [
   { label: "GNOME Nepal", href: "https://nepal.gnome.org", text: "nepal.gnome.org" },
 ];
 
+// Strongest first. Stars are GitHub counts as of Dec 2026.
+const highlights: { name: string; href: string; repo: string; stars: string; when: string; text: React.ReactNode }[] = [
+  {
+    name: "Orca",
+    href: "https://github.com/stablyai/orca/pull/20839",
+    repo: "stablyai/orca",
+    stars: "192k",
+    when: "Sep 2026",
+    text: (
+      <>
+        Freebuff agent support, merged with co-author credit in{" "}
+        <ExternalLink href="https://github.com/stablyai/orca/pull/23567">#23567</ExternalLink>.
+      </>
+    ),
+  },
+  {
+    name: "Sunbird",
+    href: "https://github.com/sunbird-tools/sunbird/pull/566",
+    repo: "sunbird-tools/sunbird",
+    stars: "1.6k",
+    when: "Dec 2026",
+    text: "Wrote the ignore-calls plugin for this Discord client mod.",
+  },
+  {
+    name: "Hack Club Dinosaurs",
+    href: "https://github.com/hackclub/dinosaurs/pull/1249",
+    repo: "hackclub/dinosaurs",
+    stars: "1.1k",
+    when: "Feb 2025",
+    text: "Added dinosaur art to the community gallery.",
+  },
+  {
+    name: "Hack Club DNS",
+    href: "https://github.com/hackclub/dns/pull/1804",
+    repo: "hackclub/dns",
+    stars: "233",
+    when: "Jun 2025",
+    text: "Set up butwal.hackclub.com for the Hack Club Butwal chapter.",
+  },
+];
+
+// Already covered by the highlights rows, so the CV leaves them out of the full list.
+const isCovered = (repo: string) =>
+  repo.startsWith("GNOME-Nepal/") || highlights.some((h) => h.repo === repo);
+
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
   const external = /^https?:\/\//i.test(href);
   return (
@@ -197,17 +242,42 @@ export default function CvPortfolioPage() {
         <section aria-labelledby="cv-oss">
           <h2 id="cv-oss">Open source</h2>
           <table>
+            <thead>
+              <tr>
+                <th scope="col">Project</th>
+                <th scope="col">Merged work</th>
+              </tr>
+            </thead>
             <tbody>
+              {highlights.map((h) => (
+                <tr key={h.repo}>
+                  <th scope="row">
+                    <ExternalLink href={h.href}>{h.name}</ExternalLink>
+                  </th>
+                  <td>
+                    {h.text}
+                    <p className="cv-meta">
+                      {h.repo} · {h.stars} stars · merged {h.when}
+                    </p>
+                  </td>
+                </tr>
+              ))}
+              <tr>
+                <th scope="row">
+                  <ExternalLink href="https://github.com/GNOME-Nepal">GNOME Nepal</ExternalLink>
+                </th>
+                <td>
+                  18 merged PRs across the Discord bot (rebuild, welcome DMs, events), the website (core team
+                  application form) and the contributors tracker (Discord webhook, monthly data).
+                  <p className="cv-meta">Community maintainer and top-5 contributor</p>
+                </td>
+              </tr>
               <tr>
                 <th scope="row">GitHub</th>
                 <td>
                   {githubStats.contributionsLastYear} contributions in the 12 months to {githubStats.snapshot} ·{" "}
                   {githubStats.originalRepos} original public repos · {githubStats.mergedPRs} merged pull requests
                 </td>
-              </tr>
-              <tr>
-                <th scope="row">GNOME Nepal</th>
-                <td>Active maintainer and top-5 contributor</td>
               </tr>
             </tbody>
           </table>
@@ -219,17 +289,19 @@ export default function CvPortfolioPage() {
               </tr>
             </thead>
             <tbody>
-              {contributions.map((c) => (
-                <tr key={c.repo}>
-                  <th scope="row">
-                    <ExternalLink href={c.url}>{c.repo}</ExternalLink>
-                  </th>
-                  <td>
-                    {c.summary}
-                    <p className="cv-meta">{c.badge ?? `${c.prs} PR${c.prs === 1 ? "" : "s"}`}</p>
-                  </td>
-                </tr>
-              ))}
+              {contributions
+                .filter((c) => !isCovered(c.repo))
+                .map((c) => (
+                  <tr key={c.repo}>
+                    <th scope="row">
+                      <ExternalLink href={c.url}>{c.repo}</ExternalLink>
+                    </th>
+                    <td>
+                      {c.summary}
+                      <p className="cv-meta">{c.badge ?? `${c.prs} PR${c.prs === 1 ? "" : "s"}`}</p>
+                    </td>
+                  </tr>
+                ))}
             </tbody>
           </table>
         </section>
