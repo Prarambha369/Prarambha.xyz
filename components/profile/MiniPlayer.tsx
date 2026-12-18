@@ -27,7 +27,8 @@ export default function MiniPlayer({
   videoPlaying,
   onToggleVideo,
 }: MiniPlayerProps) {
-  const { isPlaying, isMuted, volume, unavailable, volumeSupported, toggleMute, setVolume } = player;
+  const { isPlaying, isMuted, volume, unavailable, blocked, volumeSupported, play, toggleMute, setVolume } =
+    player;
 
   const audioAvailable = audioConfigured && !unavailable;
 
@@ -41,7 +42,15 @@ export default function MiniPlayer({
   if (!videoControllable && !audioAvailable) return null;
 
   const audioLive = audioAvailable && isPlaying && !isMuted;
-  const subText = !audioAvailable ? "Audio unavailable" : isMuted ? "Muted" : "Now playing";
+  const subText = !audioAvailable
+    ? "Audio unavailable"
+    : !isPlaying
+      ? blocked
+        ? "Tap play to start"
+        : "Paused"
+      : isMuted
+        ? "Muted"
+        : "Now playing";
 
   return (
     <div
@@ -87,6 +96,16 @@ export default function MiniPlayer({
 
       {audioAvailable ? (
         <div className="mini-player__controls">
+          {!isPlaying ? (
+            <button
+              type="button"
+              className="mini-player__icon-btn"
+              onClick={() => void play()}
+              aria-label={blocked ? "Retry ambient audio" : "Play ambient audio"}
+            >
+              <ProfileIcon name="play" size={18} />
+            </button>
+          ) : null}
           <button
             type="button"
             className="mini-player__icon-btn"

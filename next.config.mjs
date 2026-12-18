@@ -43,16 +43,21 @@ const nextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   // Old top-level portfolio addresses permanently redirect to their new home
-  // under /visual-portfolio. The bare five cover the current pages; the
+  // under /visual-portfolio. The exact rules come first so a bare address lands
+  // directly on its target without a trailing-slash double redirect; the
   // subtree rules cover any future detail pages. /events has no subtree rule
   // because public/events/* holds the event photos, which must be served as-is.
   async redirects() {
     return [
-      { source: "/work/:path*", destination: "/visual-portfolio/work/:path*", permanent: true },
-      { source: "/oss/:path*", destination: "/visual-portfolio/oss/:path*", permanent: true },
-      { source: "/about/:path*", destination: "/visual-portfolio/about/:path*", permanent: true },
+      { source: "/work", destination: "/visual-portfolio/work", permanent: true },
+      { source: "/oss", destination: "/visual-portfolio/oss", permanent: true },
+      { source: "/about", destination: "/visual-portfolio/about", permanent: true },
       { source: "/events", destination: "/visual-portfolio/events", permanent: true },
-      { source: "/contact/:path*", destination: "/visual-portfolio/contact/:path*", permanent: true },
+      { source: "/contact", destination: "/visual-portfolio/contact", permanent: true },
+      { source: "/work/:path+", destination: "/visual-portfolio/work/:path+", permanent: true },
+      { source: "/oss/:path+", destination: "/visual-portfolio/oss/:path+", permanent: true },
+      { source: "/about/:path+", destination: "/visual-portfolio/about/:path+", permanent: true },
+      { source: "/contact/:path+", destination: "/visual-portfolio/contact/:path+", permanent: true },
     ];
   },
 };

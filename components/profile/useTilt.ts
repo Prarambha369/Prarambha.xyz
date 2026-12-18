@@ -13,9 +13,9 @@ export function useTilt(
     if (!el || !enabled || typeof window === "undefined" || !window.matchMedia) return undefined;
 
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!fine || reduced) return undefined;
+    if (!fine) return undefined;
 
+    const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame: number | null = null;
 
     const onMove = (e: PointerEvent) => {
@@ -32,9 +32,27 @@ export function useTilt(
       el.style.transform = "";
     };
 
-    el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerleave", onLeave);
+    const applyReducedMotion = () => {
+      if (reducedQuery.matches) {
+        el.removeEventListener("pointermove", onMove);
+        el.removeEventListener("pointerleave", onLeave);
+        if (frame) {
+          cancelAnimationFrame(frame);
+          frame = null;
+        }
+        el.style.transform = "";
+      } else {
+        el.addEventListener("pointermove", onMove);
+        el.addEventListener("pointerleave", onLeave);
+      }
+    };
+
+    applyReducedMotion();
+    if (reducedQuery.addEventListener) reducedQuery.addEventListener("change", applyReducedMotion);
+    else reducedQuery.addListener(applyReducedMotion);
     return () => {
+      if (reducedQuery.removeEventListener) reducedQuery.removeEventListener("change", applyReducedMotion);
+      else reducedQuery.removeListener(applyReducedMotion);
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerleave", onLeave);
       if (frame) cancelAnimationFrame(frame);
