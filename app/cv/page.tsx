@@ -58,7 +58,15 @@ const links: { label: string; href: string; text: string }[] = [
 ];
 
 // Strongest first. Stars are GitHub counts as of Dec 2026.
-const highlights: { name: string; href: string; repo: string; stars: string; when: string; text: React.ReactNode }[] = [
+const highlights: {
+  name: string;
+  href: string;
+  repo: string;
+  stars: string;
+  when: string;
+  verb?: string;
+  text: React.ReactNode;
+}[] = [
   {
     name: "Orca",
     href: "https://github.com/stablyai/orca/pull/20839",
@@ -74,10 +82,11 @@ const highlights: { name: string; href: string; repo: string; stars: string; whe
   },
   {
     name: "Sunbird",
-    href: "https://github.com/sunbird-tools/sunbird/pull/566",
+    href: "https://github.com/sunbird-tools/sunbird/commit/07219e290c1a2762b9c7962891289dc2e24065ef",
     repo: "sunbird-tools/sunbird",
     stars: "1.6k",
     when: "Dec 2026",
+    verb: "landed",
     text: "Wrote the ignore-calls plugin for this Discord client mod.",
   },
   {
@@ -257,7 +266,7 @@ export default function CvPortfolioPage() {
                   <td>
                     {h.text}
                     <p className="cv-meta">
-                      {h.repo} · {h.stars} stars · merged {h.when}
+                      {h.repo} · {h.stars} stars · {h.verb ?? "merged"} {h.when}
                     </p>
                   </td>
                 </tr>
