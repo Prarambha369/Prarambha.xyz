@@ -219,7 +219,7 @@ export const projects: Project[] = [
       "Pre-registration portal for CyberUtsav Lumbini, the Lumbini provincial chapter of Nepal's biggest student hackathon: free, 3 days in Butwal on January 15–17, 2027. Co-organized by Butwal Hacks; winning teams go straight to the Kathmandu Grand Finale.",
     stack: ["Next.js", "TypeScript"],
     year: 2026,
-    liveUrl: "https://lumbini.cyberutsav.com",
+    liveUrl: "https://cyberutsavlumbini.butwalhacks.com",
     githubUrl: "https://github.com/Prarambha369/CyberUtsavLumbini",
     status: "live",
     setupUrl: "https://github.com/Prarambha369/CyberUtsavLumbini#-quick-start",
