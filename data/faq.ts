@@ -1,3 +1,4 @@
+import { AGE } from "@/lib/seo";
 // Shown on /about and emitted as FAQPage structured data. Answers must only
 // restate what the site already says elsewhere.
 
@@ -9,7 +10,7 @@ export interface FaqItem {
 export const faq: FaqItem[] = [
   {
     q: "Who is Prarambha Bashyal?",
-    a: "Prarambha (Vishma) Bashyal is a 15-year-old ecosystem founder and open-source builder from Butwal, Nepal. He founded Butwal Hacks, maintains GNOME Nepal as a top-5 contributor, and builds privacy-first tools through NextEra Development.",
+    a: `Prarambha (Vishma) Bashyal is a ${AGE}-year-old ecosystem founder and open-source builder from Butwal, Nepal. He founded Butwal Hacks, maintains GNOME Nepal as a top-5 contributor, and builds privacy-first tools through NextEra Development.`,
   },
   {
     q: "What is Butwal Hacks?",

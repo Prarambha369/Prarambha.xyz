@@ -2,6 +2,9 @@
 // Everything here restates facts already on the site; don't add claims that
 // aren't shown on a page.
 
+// Age shown across the site. Update once a year; never add a birth date here.
+export const AGE = 16;
+
 export const SITE_URL = "https://prarambha.xyz";
 export const SITE_NAME = "Prarambha.xyz";
 
@@ -10,7 +13,7 @@ export const PERSON = {
   alternateName: ["Vishma Bashyal", "MisterBashyal"],
   jobTitle: "Founder, Butwal Hacks",
   description:
-    "15-year-old ecosystem founder and open-source builder from Butwal, Nepal. Founder of Butwal Hacks, top-5 contributor and maintainer at GNOME Nepal, and founder of NextEra Development.",
+    `${AGE}-year-old ecosystem founder and open-source builder from Butwal, Nepal. Founder of Butwal Hacks, top-5 contributor and maintainer at GNOME Nepal, and founder of NextEra Development.`,
   email: "prarambha@butwalhacks.com",
   image: "/pfp.jpg",
   city: "Butwal",

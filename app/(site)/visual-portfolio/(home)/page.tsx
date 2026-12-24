@@ -10,6 +10,7 @@ import { featuredProjects, minecraftMods } from "@/data/projects";
 import { experience } from "@/data/experience";
 import { featuredEvents } from "@/data/events";
 import { EventCard } from "@/components/EventCard";
+import { AGE } from "@/lib/seo";
 
 export default function Home() {
   return (
@@ -81,7 +82,7 @@ export default function Home() {
               I believe the next generation of great software will come from places people aren’t looking yet.
             </h2>
             <p className="text-text-2 leading-relaxed mb-8">
-              I’m 15, based in Butwal, Nepal. I maintain GNOME Nepal as a top-5 contributor, founded two tech communities, and build open-source tools through NextEra Development. I work entirely from a smartphone.
+              I’m {AGE}, based in Butwal, Nepal. I maintain GNOME Nepal as a top-5 contributor, founded two tech communities, and build open-source tools through NextEra Development. I work entirely from a smartphone.
             </p>
             <Button variant="ghost" href="/visual-portfolio/about">
               Read full story →
