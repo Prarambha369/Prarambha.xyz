@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Zilla_Slab, DM_Mono } from "next/font/google";
 import "@/styles/globals.css";
 import { JsonLd } from "@/components/JsonLd";
-import { ORGS, PERSON, SITE_NAME, SITE_URL, orgId, personId, websiteId } from "@/lib/seo";
+import { AGE, ORGS, PERSON, SITE_NAME, SITE_URL, orgId, personId, websiteId } from "@/lib/seo";
 
 const zilla = Zilla_Slab({
   subsets: ["latin"],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s — Prarambha Bashyal",
   },
   description:
-    "Founder of Butwal Hacks, GNOME Nepal maintainer, and open-source builder from Butwal, Nepal. 15 years old. Building the tech infrastructure that didn't exist in his city.",
+    `Founder of Butwal Hacks, GNOME Nepal maintainer, and open-source builder from Butwal, Nepal. ${AGE} years old. Building the tech infrastructure that didn't exist in his city.`,
   openGraph: {
     title: "Prarambha Bashyal",
     description: "Ecosystem Founder · Open-Source Builder · Butwal, Nepal",

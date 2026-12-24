@@ -7,6 +7,7 @@ import { experience } from "@/data/experience";
 import { faq } from "@/data/faq";
 import { Mail, MapPin, Code, Cpu, Award } from "lucide-react";
 import { Github, Linkedin } from "@/components/BrandIcons";
+import { AGE } from "@/lib/seo";
 
 export default function About() {
   return (
@@ -21,7 +22,7 @@ export default function About() {
         <div className="flex flex-col md:flex-row gap-12 items-start">
           <div className="flex-grow space-y-6 text-text-2 leading-relaxed text-base md:text-lg">
             <p>
-              I’m <strong className="text-text">Prarambha (Vishma) Bashyal</strong> — a 15-year-old systems engineer and founder from Butwal, Nepal. I started with a simple question: <em>“Why do hackathons and tech events only happen in major cities inside the Valley?”</em>
+              I’m <strong className="text-text">Prarambha (Vishma) Bashyal</strong> — a {AGE}-year-old systems engineer and founder from Butwal, Nepal. I started with a simple question: <em>“Why do hackathons and tech events only happen in major cities inside the Valley?”</em>
             </p>
             <p>
               That question led me to establish <strong className="text-text">Butwal Hacks</strong> — Rupandehi’s first student-led tech ecosystem. With no institutional backing, we produced Daydream Butwal (a 24-hour game jam for teens) and HackDay Butwal (partnered with Major League Hacking & Google Gemini).

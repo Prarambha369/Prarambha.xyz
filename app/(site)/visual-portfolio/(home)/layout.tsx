@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { AGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: { absolute: "Prarambha Bashyal — Ecosystem Founder & OSS Builder" },
   description:
-    "Founder of Butwal Hacks, GNOME Nepal maintainer, and open-source builder from Butwal, Nepal. 15 years old. Building the tech infrastructure that didn't exist in his city.",
+    `Founder of Butwal Hacks, GNOME Nepal maintainer, and open-source builder from Butwal, Nepal. ${AGE} years old. Building the tech infrastructure that didn't exist in his city.`,
   alternates: { canonical: "/visual-portfolio" },
   openGraph: {
     title: "Prarambha Bashyal",
